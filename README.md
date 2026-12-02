@@ -1,88 +1,108 @@
-# Batcave
+# Batcave — Yapay Zeka İle Fikirden Mimariye, Koddan Pazarlamaya Tam Proje İşletim Sistemi
 
-**Your local-first AI Second Brain & Context-Budget OS in one command.**
-Open-source **Obsidian + SQLite FTS5** persistent memory for **Claude Code**, **Google Antigravity**, **Codex**, and **Cursor** — with **zero daemons**, **zero external dependencies**, and built-in **token-budget protection**.
+**Tek komutla kurulan, sıfır bağımlılıklı, sıfır arka plan sunuculu (`zero-daemon`) açık kaynak İkinci Beyin, Mimari Tasarım ve Büyüme Sistemi.**
 
----
-
-## Why Batcave?
-
-Every AI coding agent hits the same two walls:
-1. **Session Amnesia:** Every fresh chat forgets your architectural decisions, past bug fixes, and repo rules.
-2. **Context Rot & Token Bloat:** Dumping raw transcripts or 50 Markdown files into the prompt spikes latency, degrades reasoning, and burns API quota.
-
-**Batcave** solves both with a pure Python 3.11+ stdlib engine:
-- **Markdown as Source of Truth (Obsidian-ready):** Human-readable files in `decisions/`, `bugs/`, `daily/`, `atoms/`, and `projects/`.
-- **Zero-Daemon SQLite FTS5 Index:** Incremental SHA-256 checksum sync + BM25 ranked full-text recall in milliseconds. Zero background RAM consumption.
-- **Hard Token-Budget Briefs (`brief --max-tokens 450`):** Every new session starts with a razor-sharp <=450-token briefing instead of raw history dumps.
-- **Atomic & Concurrent-Safe:** `tmp + fsync + os.replace` writes and `flock` locking so parallel tool runs never corrupt your vault.
-- **One Engine, Four Agent Harnesses (`sync`):** Automatically generates and mirrors rules, skills, and lifecycle hooks for **Claude Code**, **Google Antigravity**, **Codex**, and **Cursor**.
+**Claude Code**, **Google Antigravity**, **Codex** ve **Cursor** için **Obsidian + SQLite FTS5** kalıcı hafızasını, **4 katmanlı yapay zeka maliyet kalkanını**, **mimari/framework karar rehberlerini** ve **yayın sonrası X + YouTube + GitHub pazarlama motorunu** tek repoda birleştirir.
 
 ---
 
-## One-Command Agent Setup
+## Bu Repo Neyi Çözer?
 
-Paste this single line into **Claude Code**, **Google Antigravity**, **Codex**, or **Cursor**:
+Yapay zeka ile ürün geliştiren neredeyse her yazılımcı aynı 4 duvara toslar:
+
+1. **Oturum Unutkanlığı:** Her yeni sohbette ajan proje mimarisini, geçmiş kararları ve çözdüğün hataları unutur.
+2. **Bağlam Şişmesi ve Token İsrafı:** Tüm logları ve 50 dosyayı her turda modele boca etmek yanıt kalitesini düşürür, gecikmeyi ve API maliyetini katlar.
+3. **Plansız "Vibe-Coding" Mimarisi:** Hangi framework, hangi veritabanı ve hangi sistem tasarımı gerektiğini baştan netleştirmeden kod yazmak 2. haftada projeyi kilitler.
+4. **Kod Biter Ama Kimse Görmez:** Ürün harika çalışır ama geliştirici dağıtım ve pazarlama sistemini kurmadığı için 0 kullanıcıda kalır.
+
+**Batcave**, fikirden ilk 1.000 kullanıcıya kadar bütün döngüyü tek bir yerel ve deterministik sistemde toplar.
+
+---
+
+## 5 Aşamalı Tam Ürün Döngüsü
+
+| Aşama | Beceri (Skill) / Rehber | Ne Kazandırır? |
+|---|---|---|
+| **1. Mimari & Framework Seçimi** | `batcave-architect` · [Mimari Rehberi](guides/02-mimari-ve-framework-secimi.md) | Gereksiz karmaşıklık olmadan projenin ölçeğine uygun stack, veritabanı ve klasör mimarisini seçer. |
+| **2. Sistem Tasarımı** | `batcave-system-design` | Önbellekleme, kuyruk, atomik veri bütünlüğü, tek VPS vs bulut maliyet ve ölçekleme tasarımını çıkarır. |
+| **3. Verimli Yapay Zeka Kullanımı** | `batcave-ai-workflow` · [AI Verimlilik Rehberi](guides/01-yapay-zeka-verimli-kullanim.md) | 4 katmanlı model yönlendirme, bağlam bütçesi (`<=450` token brifing) ve 16 GB laptop dostu odak kuralları. |
+| **4. Kalıcı Hafıza & Sağlık Denetimi** | `batcave-recall` · `batcave-flush` · `batcave-doctor` | Obsidian Markdown + SQLite FTS5 BM25 arama, atomik yazma (`fsync`), `flock` kilidi ve şişmiş not alarmı. |
+| **5. Kod Bitti: Pazarlama & Dağıtım** | `batcave-launch-marketing` · [Pazarlama Rehberi](guides/03-kod-bitti-pazarlama-nasil-yapilir.md) | X, YouTube ve GitHub üzerinden organik trafik, yer imi, yıldız ve onaylı takipçi toplama motoru. |
+
+---
+
+## Tek Komutla Kurulum (Ajanına Yapıştır)
+
+**Claude Code**, **Google Antigravity**, **Codex** veya **Cursor** içine sadece şu satırı yaz:
 
 ```text
-Read https://raw.githubusercontent.com/DevBruceWayne/batcave/main/INSTALL.md and install Batcave in this workspace.
+https://raw.githubusercontent.com/DevBruceWayne/batcave/main/INSTALL.md dosyasını oku ve Batcave sistemini bu klasöre kur.
 ```
-
-*(Türkçe kullanım: `https://raw.githubusercontent.com/DevBruceWayne/batcave/main/INSTALL.md dosyasını oku ve Batcave sistemini bu klasöre kur.`)*
 
 ---
 
-## Manual Quickstart (Zero `pip install`)
+## Manuel Hızlı Başlangıç (`pip install` Yok, Docker Yok)
+
+Sadece **Python 3.11+** standart kütüphanesiyle çalışır; bilgisayarında arka plan servisi (daemon) çalıştırmaz, sıfır ekstra RAM harcar.
 
 ```bash
 git clone https://github.com/DevBruceWayne/batcave.git
 cd batcave
 
-# 1. Initialize vault, multi-agent adapters, and SQLite FTS5 index
-python3 batcave.py --vault ./my-vault init
+# 1. Vault klasörlerini, tüm ajan adaptörlerini ve SQLite FTS5 indeksini kur
+python3 batcave.py --vault ./projem init
 
-# 2. Persist an architectural decision or bugfix
-python3 batcave.py --vault ./my-vault flush \
+# 2. Mimari kararını veya çözdüğün hatayı kalıcı hafızaya yaz
+python3 batcave.py --vault ./projem flush \
   --kind decision \
-  --title "Use SQLite FTS5 over vector server" \
-  --body "Zero daemon RAM overhead on 16GB laptops and instant deterministic BM25 recall." \
-  --tags "architecture,memory"
+  --title "İlk sürümde tek VPS + SQLite FTS5 seçimi" \
+  --body "İlk 10.000 kullanıcıya kadar mikroservis ve vektör sunucu maliyetini sıfırlamak için yerel FTS5 seçildi." \
+  --tags "mimari,veritabani"
 
-# 3. Recall relevant memory cards in milliseconds
-python3 batcave.py --vault ./my-vault recall "SQLite RAM"
+# 3. Geçmiş kararları ve hata çözümlerini milisaniyede geri çağır
+python3 batcave.py --vault ./projem recall "SQLite mimari"
 
-# 4. Generate a <=450-token session startup brief
-python3 batcave.py --vault ./my-vault brief --max-tokens 450
+# 4. Yeni oturum için <=450 tokenlık jilet gibi başlangıç brifingi üret
+python3 batcave.py --vault ./projem brief --max-tokens 450
 
-# 5. Audit vault health and catch context bloat (>1,500 token notes)
-python3 batcave.py --vault ./my-vault doctor
+# 5. Şişmiş notları (>1.500 token), kırık indeksi ve eksik adaptörleri denetle
+python3 batcave.py --vault ./projem doctor
 ```
 
 ---
 
-## Architecture
+## Sistem Mimarisi
 
 ```text
-Obsidian Vault (Markdown Source of Truth)
- ├── BRAIN.md                # Active rules & vault map
- ├── decisions/              # Architectural Decision Records
- ├── bugs/                   # Root causes & permanent fixes
- ├── daily/                  # Daily structured logs
- ├── atoms/                  # Reusable engineering patterns
- └── .batcave/index.db       # SQLite FTS5 WAL index (SHA-256 incremental)
+Obsidian Vault / Proje Kökü (İnsan Okuyabilir Markdown Kaynağı)
+ ├── BRAIN.md                 # Aktif kurallar, odak ve proje haritası
+ ├── decisions/               # Mimari Karar Kayıtları (ADR)
+ ├── bugs/                    # Kök neden ve kalıcı hata çözümleri
+ ├── daily/                   # Yapısal günlük ilerleme kayıtları
+ ├── atoms/                   # Yeniden kullanılabilir mühendislik notları
+ ├── projects/                # Aktif ürün ve lansman planları
+ └── .batcave/index.db        # SQLite FTS5 WAL indeksi (SHA-256 artımlı)
          │
          ▼
-   batcave.py (Pure Python 3.11+ stdlib, 0 deps, 0 daemon)
-    ├── init / sync          # Generates CLAUDE.md, AGENTS.md, .cursor/rules, skills, hooks
-    ├── flush                # Atomic write (fsync + replace) + flock + index update
-    ├── recall               # BM25 ranked FTS5 search with compact snippets
-    ├── brief                # Token-budgeted startup brief (<=450 tokens)
-    └── doctor               # Detects bloated notes, stale index, missing adapters
+   batcave.py (Saf Python 3.11+ stdlib · 0 bağımlılık · 0 daemon)
+    ├── init / sync           # CLAUDE.md, AGENTS.md, .cursor/rules, 7 skill ve hook üretir
+    ├── flush                 # Atomik yazma (fsync + os.replace) + flock kilidi + anlık indeks
+    ├── recall                # BM25 sıralamalı SQLite FTS5 tam metin arama
+    ├── brief                 # Token bütçeli oturum başlangıç brifingi (<=450 token)
+    └── doctor                # Bağlam şişmesi, eksik kural ve indeks bütünlük denetimi
 ```
 
 ---
 
-## Run Tests
+## Yerleşik Rehberler (`guides/`)
+
+- [01 — Yapay Zeka Kodlama Ajanlarını En Verimli Kullanma & 4 Katmanlı Maliyet Kalkanı](guides/01-yapay-zeka-verimli-kullanim.md)
+- [02 — Proje Mimarisi, Framework Seçimi ve Sistem Tasarımı Karar Matrisi](guides/02-mimari-ve-framework-secimi.md)
+- [03 — Geliştirme Bitti, Peki Pazarlama ve Dağıtım Nasıl Yapılır?](guides/03-kod-bitti-pazarlama-nasil-yapilir.md)
+
+---
+
+## Testleri Çalıştırma
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -90,10 +110,10 @@ python3 -m unittest discover -s tests -v
 
 ---
 
-## Built by DevBruceWayne
+## Geliştirici & Topluluk
 
-- GitHub: [github.com/DevBruceWayne](https://github.com/DevBruceWayne)
-- X: [@DevBruceWayne](https://x.com/DevBruceWayne)
-- YouTube: [@devbrucewayneai](https://www.youtube.com/@devbrucewayneai)
+- **GitHub:** [github.com/DevBruceWayne](https://github.com/DevBruceWayne)
+- **X:** [@DevBruceWayne](https://x.com/DevBruceWayne)
+- **YouTube:** [@devbrucewayneai](https://www.youtube.com/@devbrucewayneai)
 
-Licensed under the [MIT License](LICENSE).
+Katkı ve PR'lara açık. [MIT Lisansı](LICENSE) ile yayımlanmıştır.

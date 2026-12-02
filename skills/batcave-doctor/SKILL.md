@@ -1,13 +1,13 @@
 ---
 name: batcave-doctor
-description: Run Batcave vault health diagnostics to detect context bloat, missing adapters, or stale SQLite FTS5 indexes.
+description: Batcave vault sağlığını, 1.500 tokenı aşan şişmiş notları, eksik adaptörleri ve SQLite FTS5 indeks bütünlüğünü denetler.
 ---
 
-# Batcave Doctor
+# Batcave Doctor — Vault Sağlık Denetimi
 
-Run periodic diagnostics to keep your second brain fast, compact, and token-efficient.
+İkinci beynini hızlı, kompakt ve düşük token maliyetli tutmak için düzenli çalıştır.
 
-## Command
+## Komut
 ```bash
 python3 batcave.py doctor
 ```

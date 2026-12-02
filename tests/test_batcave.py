@@ -42,6 +42,15 @@ class BatcaveEndToEndTest(unittest.TestCase):
         self.assertTrue((self.vault / ".batcave" / "index.db").is_file())
         self.assertTrue((self.vault / ".claude" / "skills" / "batcave-recall" / "SKILL.md").is_file())
         self.assertTrue((self.vault / ".agents" / "skills" / "batcave-flush" / "SKILL.md").is_file())
+        for skill in (
+            "batcave-architect",
+            "batcave-system-design",
+            "batcave-ai-workflow",
+            "batcave-launch-marketing",
+            "batcave-doctor",
+        ):
+            self.assertTrue((self.vault / ".claude" / "skills" / skill / "SKILL.md").is_file())
+            self.assertTrue((self.vault / ".agents" / "skills" / skill / "SKILL.md").is_file())
 
     def test_flush_and_fts5_recall(self) -> None:
         self.assertEqual(run_cli(self.vault, "init").returncode, 0)

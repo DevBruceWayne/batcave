@@ -1,19 +1,19 @@
 ---
 name: batcave-flush
-description: Persist durable architectural decisions, bug root causes, or daily progress cards into the Batcave Obsidian vault and update the SQLite FTS5 index.
+description: Kalıcı mimari kararları, hata kök nedenlerini veya günlük ilerleme kartlarını Batcave Obsidian vault'una yazar ve SQLite FTS5 indeksini günceller.
 ---
 
-# Batcave Flush
+# Batcave Flush — Kalıcı Hafıza Kaydı
 
-Run this at the end of a meaningful task so future sessions never repeat the same investigation.
+Anlamlı bir görev tamamlandığında sonraki oturumların aynı araştırmayı tekrar etmemesi için çalıştır.
 
-## Commands
+## Komutlar
 ```bash
-python3 batcave.py flush --kind decision --title "Short Title" --body "Context, decision, and trade-offs." --tags "architecture"
-python3 batcave.py flush --kind bug --title "Bug Root Cause" --body "Symptom, root cause, and exact fix." --tags "bugfix"
-python3 batcave.py flush --kind daily --title "Milestone" --body "What shipped and what comes next."
+python3 batcave.py flush --kind decision --title "Kısa Başlık" --body "Bağlam, karar ve ödünleşimler." --tags "mimari"
+python3 batcave.py flush --kind bug --title "Hata Kök Nedeni" --body "Belirti, kök neden ve kalıcı çözüm." --tags "bugfix"
+python3 batcave.py flush --kind daily --title "Kilometre Taşı" --body "Ne tamamlandı, sırada ne var."
 ```
 
-## Rules
-- Keep each card atomic (under 1,500 tokens).
-- Never store API keys, tokens, or `.env` secrets inside vault notes.
+## Kurallar
+- Her kartı atomik tut (`1.500` token altı).
+- API anahtarları, tokenlar veya `.env` sırlarını kesinlikle notlara yazma.

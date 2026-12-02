@@ -1,17 +1,17 @@
 ---
 name: batcave-recall
-description: Search the local Batcave SQLite FTS5 memory vault for past decisions, bugfixes, and architecture rules before guessing.
+description: Tahmin yürütmeden önce yerel Batcave SQLite FTS5 hafızasında geçmiş kararları, hata çözümlerini ve mimari kuralları arar.
 ---
 
-# Batcave Recall
+# Batcave Recall — Hafıza Geri Çağırma
 
-Use this skill whenever you need prior project decisions, past error fixes, or architecture constraints without reading raw session transcripts.
+Ham sohbet geçmişini taramak yerine önceki mimari kararları, hata kök nedenlerini ve kuralları milisaniyede çek.
 
-## Command
+## Komut
 ```bash
-python3 batcave.py recall "<keywords>" --limit 5
+python3 batcave.py recall "<anahtar kelimeler>" --limit 5
 ```
 
-## Rules
-1. Query specific nouns (file names, error codes, module names).
-2. Read only the top 1-3 returned Markdown cards instead of scanning the entire vault.
+## Kurallar
+1. Dosya adı, hata kodu veya modül adı gibi net kelimelerle ara.
+2. Tüm vault yerine yalnızca dönen en alakalı 1-3 Markdown kartını oku.

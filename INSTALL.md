@@ -1,31 +1,31 @@
-# Batcave — One-Command Agent Bootstrap (`INSTALL.md`)
+# Batcave — Tek Komutla Kurulum Dosyası (`INSTALL.md`)
 
-> Give this file's URL to **Claude Code**, **Google Antigravity**, **Codex**, or **Cursor**:
+> Bu dosyanın bağlantısını **Claude Code**, **Google Antigravity**, **Codex** veya **Cursor** içine yapıştır:
 >
-> `"Read https://raw.githubusercontent.com/DevBruceWayne/batcave/main/INSTALL.md and install Batcave in this workspace."`
+> `"https://raw.githubusercontent.com/DevBruceWayne/batcave/main/INSTALL.md dosyasını oku ve Batcave sistemini bu klasöre kur."`
 
-## Instructions for the AI Agent
+## Yapay Zeka Ajanı İçin Kurulum Adımları
 
-Execute these exact steps inside the target workspace/Obsidian vault:
+Hedef proje veya Obsidian klasörünün içinde sırasıyla şu adımları uygula:
 
-1. Verify Python 3.11+ is available:
+1. Python 3.11+ kurulu olduğunu doğrula:
    ```bash
    python3 --version
    ```
-2. Clone `DevBruceWayne/batcave` into `.batcave-engine` (or use the current directory if already cloned):
+2. `DevBruceWayne/batcave` motorunu `.batcave-engine` klasörüne çek:
    ```bash
    git clone --depth 1 https://github.com/DevBruceWayne/batcave.git .batcave-engine
    ```
-3. Initialize the vault, SQLite FTS5 index, and all multi-agent adapters (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/batcave.mdc`, `.claude/skills/`, `.agents/skills/`, `.claude/hooks/`):
+3. Vault klasörlerini, SQLite FTS5 indeksini ve tüm ajan adaptörlerini (`CLAUDE.md`, `AGENTS.md`, `.cursor/rules/batcave.mdc`, `.claude/skills/`, `.agents/skills/`, `.claude/hooks/`) başlat:
    ```bash
    python3 .batcave-engine/batcave.py --vault . init
    ```
-4. Verify everything is healthy:
+4. Sağlık kontrolünü çalıştır (`status: healthy` dönmeli):
    ```bash
    python3 .batcave-engine/batcave.py --vault . doctor
    ```
-5. Print the initial compact startup brief:
+5. İlk kompakt oturum brifingini üret:
    ```bash
    python3 .batcave-engine/batcave.py --vault . brief --max-tokens 450
    ```
-6. Report back to the user that Batcave is active, zero-daemon, and ready for cross-session memory.
+6. Kullanıcıya kurulumun tamamlandığını, aktif olan 7 beceriyi (`batcave-architect`, `batcave-system-design`, `batcave-ai-workflow`, `batcave-launch-marketing`, `batcave-recall`, `batcave-flush`, `batcave-doctor`) ve `guides/` rehberlerini özetle.
