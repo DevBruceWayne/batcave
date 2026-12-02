@@ -1,0 +1,22 @@
+name: Batcave CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate shell hooks
+        run: |
+          bash -n hooks/session-start.sh
+          bash -n hooks/session-end.sh
+      - name: Run Batcave unit tests
+        run: python3 -m unittest discover -s tests -v

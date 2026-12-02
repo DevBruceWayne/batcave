@@ -119,7 +119,8 @@ class BatcaveEndToEndTest(unittest.TestCase):
     def test_audit_detects_gaps_and_scores_project(self) -> None:
         # Simulate a raw project missing .gitignore, tests, README, and having an exposed key
         (self.vault / "package.json").write_text('{"dependencies":{"next":"15.0.0","typescript":"5.0.0"}}', encoding="utf-8")
-        (self.vault / "app.ts").write_text('const apiKey = "sk-1234567890abcdefghijklmnop";\n' + ("// line\n" * 600), encoding="utf-8")
+        fake_key = "sk-" + "1234567890abcdefghijklmnop"
+        (self.vault / "app.ts").write_text(f'const apiKey = "{fake_key}";\n' + ("// line\n" * 600), encoding="utf-8")
 
         res = run_cli(self.vault, "audit", str(self.vault), "--json")
         self.assertEqual(res.returncode, 2)  # P0 critical findings present
