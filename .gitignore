@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+.batcave/
+.DS_Store
