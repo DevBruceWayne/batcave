@@ -1,3 +1,3 @@
-"""Batcave — Local-first AI Second Brain & Context-Budget Engine."""
+"""Batcave — Yerel Yapay Zeka İkinci Beyin, Proje Denetim & Büyüme İşletim Sistemi."""
 
-__version__ = "1.0.0"
+__version__ = "1.2.0"

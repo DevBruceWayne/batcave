@@ -19,14 +19,15 @@ Yapay zeka ile ürün geliştiren neredeyse her yazılımcı aynı 4 duvara tosl
 
 ---
 
-## 5 Aşamalı Tam Ürün Döngüsü
+## 6 Aşamalı Tam Ürün & Proje Denetim Döngüsü
 
-| Aşama | Beceri (Skill) / Rehber | Ne Kazandırır? |
+| Aşama | Beceri (Skill) / Komut | Ne Kazandırır? |
 |---|---|---|
+| **0. Projeyi Röntgenle (Yeni!)** | `batcave.py audit` · `batcave-project-audit` | Herhangi bir proje kökünü **0 tokenla** tarar; güvenlik (P0), mimari/test (P1) ve ajan/pazarlama (P2) eksikliklerini 100 üzerinden puanlayıp eylem planı çıkarır. |
 | **1. Mimari & Framework Seçimi** | `batcave-architect` · [Mimari Rehberi](guides/02-mimari-ve-framework-secimi.md) | Gereksiz karmaşıklık olmadan projenin ölçeğine uygun stack, veritabanı ve klasör mimarisini seçer. |
 | **2. Sistem Tasarımı** | `batcave-system-design` | Önbellekleme, kuyruk, atomik veri bütünlüğü, tek VPS vs bulut maliyet ve ölçekleme tasarımını çıkarır. |
-| **3. Verimli Yapay Zeka Kullanımı** | `batcave-ai-workflow` · [AI Verimlilik Rehberi](guides/01-yapay-zeka-verimli-kullanim.md) | 4 katmanlı model yönlendirme, bağlam bütçesi (`<=450` token brifing) ve 16 GB laptop dostu odak kuralları. |
-| **4. Kalıcı Hafıza & Sağlık Denetimi** | `batcave-recall` · `batcave-flush` · `batcave-doctor` | Obsidian Markdown + SQLite FTS5 BM25 arama, atomik yazma (`fsync`), `flock` kilidi ve şişmiş not alarmı. |
+| **3. Verimli AI & Kalite Kapıları** | `batcave-ai-workflow` · `batcave-security-audit` · `batcave-debugger` · `batcave-testing-qa` · `batcave-code-review` | 4 katmanlı maliyet kalkanı, OWASP/sır güvenliği, sistematik kök neden hata ayıklama, 0 konsol hatası QA ve PR inceleme kapısı. |
+| **4. Kalıcı Hafıza & Sağlık** | `batcave-recall` · `batcave-flush` · `batcave-doctor` | Obsidian Markdown + SQLite FTS5 BM25 arama, atomik yazma (`fsync`), `flock` kilidi ve `<=450` token brifing. |
 | **5. Kod Bitti: Pazarlama & Dağıtım** | `batcave-launch-marketing` · [Pazarlama Rehberi](guides/03-kod-bitti-pazarlama-nasil-yapilir.md) | X, YouTube ve GitHub üzerinden organik trafik, yer imi, yıldız ve onaylı takipçi toplama motoru. |
 
 ---
@@ -67,6 +68,9 @@ python3 batcave.py --vault ./projem brief --max-tokens 450
 
 # 5. Şişmiş notları (>1.500 token), kırık indeksi ve eksik adaptörleri denetle
 python3 batcave.py --vault ./projem doctor
+
+# 6. Herhangi bir projenin kökünü 0 tokenla röntgenle (P0/P1/P2 eksiklik & çözüm planı)
+python3 batcave.py audit ./projem
 ```
 
 ---

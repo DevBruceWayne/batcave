@@ -11,6 +11,7 @@ from pathlib import Path
 
 from core import __version__
 from core.adapters import sync_adapters
+from core.audit import run_project_audit
 from core.brief import compile_brief
 from core.doctor import run_doctor
 from core.index import INDEXED_DIRS, search_vault, sync_index
@@ -142,6 +143,31 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if report["status"] == "healthy" else 1
 
 
+def cmd_audit(args: argparse.Namespace) -> int:
+    target = Path(args.path or args.vault).resolve()
+    report = run_project_audit(target)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0 if report["summary"]["P0_kritik"] == 0 else 2
+
+    print(f"Batcave Proje Denetimi — {report['project']}")
+    print(f"Algılanan Stack : {', '.join(report['stack'])}")
+    print(f"Taranan Dosya   : {report['files_scanned']}")
+    print(f"Sağlık Puanı    : {report['health_score']}/100")
+    s = report["summary"]
+    print(f"Bulgular        : P0 Kritik={s['P0_kritik']} | P1 Önemli={s['P1_onemli']} | P2 İyileştirme={s['P2_iyilestirme']}")
+    if not report["findings"]:
+        print("\nTebrikler! Kritik veya önemli bir eksiklik bulunmadı.")
+        return 0
+
+    print("\nÖncelikli Eylem Planı:")
+    for idx, item in enumerate(report["findings"], start=1):
+        print(f"{idx}. [{item['severity']} · {item['area'].upper()}] {item['title']}")
+        print(f"   Çözüm : {item['fix']}")
+        print(f"   Skill : {item['skill']}")
+    return 0 if s["P0_kritik"] == 0 else 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="batcave",
@@ -177,6 +203,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_doc = sub.add_parser("doctor", help="Audit vault health, context bloat, and index integrity")
     p_doc.set_defaults(func=cmd_doctor)
+
+    p_audit = sub.add_parser("audit", help="Scan any project root for P0/P1/P2 security, architecture, test, AI & launch gaps")
+    p_audit.add_argument("path", nargs="?", default=None, help="Target project directory (defaults to --vault)")
+    p_audit.add_argument("--json", action="store_true", help="Output structured JSON report")
+    p_audit.set_defaults(func=cmd_audit)
 
     return parser
 

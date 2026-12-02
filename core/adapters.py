@@ -21,10 +21,15 @@ Bu çalışma alanı **Batcave** yerel İkinci Beyin ve Proje İşletim Sistemin
    - **Katman 4 (Disk Hafızası):** Kalıcı kararları sohbet geçmişine değil `decisions/`, `bugs/` ve `daily/` altına yaz.
 4. **Oturum Sonu:** Kalıcı karar veya çözülen hatayı `python3 batcave.py flush --kind decision|bug|daily --title "..." --body "..."` ile kaydet.
 
-## Yerleşik Beceriler (Skills)
+## Yerleşik 12 Ücretsiz Beceri (Skills)
+- `batcave-project-audit`: `batcave.py audit` ile projeyi 0 tokenla röntgenleyip P0/P1/P2 eylem planı çıkarır
 - `batcave-architect`: Proje mimarisi, framework ve veritabanı karar matrisi
 - `batcave-system-design`: Sistem tasarımı, ölçekleme, önbellekleme ve maliyet optimizasyonu
 - `batcave-ai-workflow`: Yapay zeka ajanlarını yüksek verimle ve düşük RAM/tokenla çalıştırma
+- `batcave-security-audit`: Sır sızıntısı (.env/API key), OWASP, yetkilendirme ve enjeksiyon denetimi
+- `batcave-debugger`: Sistematik kök neden analizi ve kalıcı hata kaydı
+- `batcave-testing-qa`: Değişen dosya testi, sözdizimi kapısı ve 0 konsol hatası canlı QA
+- `batcave-code-review`: Tanrı dosya, bağımlılık temizliği, performans ve PR kalite kapısı
 - `batcave-launch-marketing`: Kod bittikten sonra X + YouTube + GitHub organik büyüme ve dağıtım
 - `batcave-recall` / `batcave-flush` / `batcave-doctor`: Hafıza arama, kayıt ve sağlık denetimi
 """

@@ -43,9 +43,14 @@ class BatcaveEndToEndTest(unittest.TestCase):
         self.assertTrue((self.vault / ".claude" / "skills" / "batcave-recall" / "SKILL.md").is_file())
         self.assertTrue((self.vault / ".agents" / "skills" / "batcave-flush" / "SKILL.md").is_file())
         for skill in (
+            "batcave-project-audit",
             "batcave-architect",
             "batcave-system-design",
             "batcave-ai-workflow",
+            "batcave-security-audit",
+            "batcave-debugger",
+            "batcave-testing-qa",
+            "batcave-code-review",
             "batcave-launch-marketing",
             "batcave-doctor",
         ):
@@ -110,6 +115,19 @@ class BatcaveEndToEndTest(unittest.TestCase):
         report = json.loads(warn_doc.stdout)
         self.assertEqual(len(report["bloated_files"]), 1)
         self.assertTrue(report["warnings"])
+
+    def test_audit_detects_gaps_and_scores_project(self) -> None:
+        # Simulate a raw project missing .gitignore, tests, README, and having an exposed key
+        (self.vault / "package.json").write_text('{"dependencies":{"next":"15.0.0","typescript":"5.0.0"}}', encoding="utf-8")
+        (self.vault / "app.ts").write_text('const apiKey = "sk-1234567890abcdefghijklmnop";\n' + ("// line\n" * 600), encoding="utf-8")
+
+        res = run_cli(self.vault, "audit", str(self.vault), "--json")
+        self.assertEqual(res.returncode, 2)  # P0 critical findings present
+        report = json.loads(res.stdout)
+        self.assertIn("Next.js", report["stack"])
+        self.assertGreaterEqual(report["summary"]["P0_kritik"], 2)
+        self.assertGreaterEqual(report["summary"]["P1_onemli"], 3)
+        self.assertLess(report["health_score"], 50)
 
 
 if __name__ == "__main__":

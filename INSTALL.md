@@ -24,8 +24,12 @@ Hedef proje veya Obsidian klasörünün içinde sırasıyla şu adımları uygul
    ```bash
    python3 .batcave-engine/batcave.py --vault . doctor
    ```
-5. İlk kompakt oturum brifingini üret:
+5. Mevcut projenin eksikliklerini 0 tokenla tara ve öncelikli eylem planını çıkar:
+   ```bash
+   python3 .batcave-engine/batcave.py audit .
+   ```
+6. İlk kompakt oturum brifingini üret:
    ```bash
    python3 .batcave-engine/batcave.py --vault . brief --max-tokens 450
    ```
-6. Kullanıcıya kurulumun tamamlandığını, aktif olan 7 beceriyi (`batcave-architect`, `batcave-system-design`, `batcave-ai-workflow`, `batcave-launch-marketing`, `batcave-recall`, `batcave-flush`, `batcave-doctor`) ve `guides/` rehberlerini özetle.
+7. Kullanıcıya kurulumun tamamlandığını, `audit` raporunda çıkan P0/P1/P2 eksikliklerini, aktif olan 12 beceriyi (`skills/`) ve `guides/` rehberlerini özetle.
