@@ -130,6 +130,53 @@ class BatcaveEndToEndTest(unittest.TestCase):
         self.assertGreaterEqual(report["summary"]["P1_onemli"], 3)
         self.assertLess(report["health_score"], 50)
 
+    def test_graph_tracks_wikilinks_and_broken_links(self) -> None:
+        self.assertEqual(run_cli(self.vault, "init").returncode, 0)
+        (self.vault / "atoms" / "alpha.md").write_text("# Alpha\nLinks to [[beta]] and [[missing-note]] #mimari\n", encoding="utf-8")
+        (self.vault / "atoms" / "beta.md").write_text("# Beta\nBack to [[alpha]] #mimari\n", encoding="utf-8")
+
+        res = run_cli(self.vault, "graph")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["total_links"], 2)
+        self.assertEqual(len(data["broken_links"]), 1)
+        self.assertEqual(data["broken_links"][0]["target"], "missing-note")
+
+    def test_plan_writes_action_plan_markdown(self) -> None:
+        self.assertEqual(run_cli(self.vault, "init").returncode, 0)
+        res = run_cli(self.vault, "plan", str(self.vault))
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["saved"], "projects/ACTION-PLAN.md")
+        plan_text = (self.vault / "projects" / "ACTION-PLAN.md").read_text(encoding="utf-8")
+        self.assertIn("# Batcave Eylem Planı", plan_text)
+
+    def test_mcp_stdio_roundtrip(self) -> None:
+        self.assertEqual(run_cli(self.vault, "init").returncode, 0)
+        rpc_input = "\n".join(
+            [
+                json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}),
+                json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+                json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "batcave_brief", "arguments": {"max_tokens": 300}}}),
+            ]
+        ) + "\n"
+        proc = subprocess.run(
+            [sys.executable, str(CLI), "--vault", str(self.vault), "mcp"],
+            input=rpc_input,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        replies = [json.loads(line) for line in proc.stdout.strip().splitlines() if line.strip()]
+        self.assertEqual(len(replies), 3)
+        self.assertEqual(replies[0]["result"]["serverInfo"]["name"], "batcave")
+        tool_names = [t["name"] for t in replies[1]["result"]["tools"]]
+        self.assertIn("batcave_audit", tool_names)
+        self.assertIn("batcave_graph", tool_names)
+        self.assertFalse(replies[2]["result"]["isError"])
+
 
 if __name__ == "__main__":
     unittest.main()

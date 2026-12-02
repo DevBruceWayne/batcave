@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from .git_context import get_git_snapshot
 from .storage import estimate_tokens
 
 
@@ -46,6 +47,16 @@ def compile_brief(vault_dir: Path, max_tokens: int = 450) -> dict[str, object]:
         rules = [ln.strip() for ln in raw.splitlines() if ln.strip().startswith("- ")][:6]
         if rules:
             try_append("## Active Rules & Focus\n" + "\n".join(rules))
+
+    git_snap = get_git_snapshot(vault_dir, commit_limit=3)
+    if git_snap.get("is_git_repo"):
+        git_lines = [
+            "## Active Git State",
+            f"- Branch: `{git_snap['branch']}` · Dirty files: `{git_snap['dirty_count']}`",
+        ]
+        for commit in git_snap.get("recent_commits", []):
+            git_lines.append(f"- Commit: `{commit}`")
+        try_append("\n".join(git_lines))
 
     for label, folder_name, limit in (
         ("## Recent Decisions", "decisions", 4),

@@ -14,7 +14,10 @@ from core.adapters import sync_adapters
 from core.audit import run_project_audit
 from core.brief import compile_brief
 from core.doctor import run_doctor
+from core.graph import build_knowledge_graph
 from core.index import INDEXED_DIRS, search_vault, sync_index
+from core.mcp_server import serve_stdio
+from core.plan import generate_action_plan
 from core.storage import atomic_write, slugify
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -168,6 +171,38 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0 if s["P0_kritik"] == 0 else 2
 
 
+def cmd_graph(args: argparse.Namespace) -> int:
+    vault = Path(args.vault).resolve()
+    graph = build_knowledge_graph(vault)
+    print(json.dumps(graph, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_plan(args: argparse.Namespace) -> int:
+    target = Path(args.path or args.vault).resolve()
+    res = generate_action_plan(target, write_file=not args.stdout)
+    if args.stdout:
+        print(res["markdown"], end="")
+    else:
+        print(
+            json.dumps(
+                {
+                    "ok": res["ok"],
+                    "health_score": res["health_score"],
+                    "findings_count": res["findings_count"],
+                    "saved": res["saved"],
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
+    return 0
+
+
+def cmd_mcp(args: argparse.Namespace) -> int:
+    return serve_stdio(Path(args.vault).resolve())
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="batcave",
@@ -208,6 +243,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_audit.add_argument("path", nargs="?", default=None, help="Target project directory (defaults to --vault)")
     p_audit.add_argument("--json", action="store_true", help="Output structured JSON report")
     p_audit.set_defaults(func=cmd_audit)
+
+    p_graph = sub.add_parser("graph", help="Analyze Obsidian [[wikilink]] backlinks, broken links, and orphan notes")
+    p_graph.set_defaults(func=cmd_graph)
+
+    p_plan = sub.add_parser("plan", help="Generate prioritized projects/ACTION-PLAN.md checklist from project audit")
+    p_plan.add_argument("path", nargs="?", default=None, help="Target project directory (defaults to --vault)")
+    p_plan.add_argument("--stdout", action="store_true", help="Print Markdown plan to stdout without writing file")
+    p_plan.set_defaults(func=cmd_plan)
+
+    p_mcp = sub.add_parser("mcp", help="Run zero-dependency JSON-RPC 2.0 MCP server over stdio")
+    p_mcp.set_defaults(func=cmd_mcp)
 
     return parser
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
+from .graph import build_knowledge_graph
 from .index import INDEXED_DIRS
 from .storage import estimate_tokens
 
@@ -54,6 +55,11 @@ def run_doctor(vault_dir: Path) -> dict[str, object]:
         if not (vault_dir / adapter).is_file():
             warnings.append(f"Client adapter `{adapter}` not synced. Run `python3 batcave.py sync`.")
 
+    graph = build_knowledge_graph(vault_dir)
+    broken_links = graph["broken_links"]
+    if broken_links:
+        warnings.append(f"{len(broken_links)} broken [[wikilink]](s) detected in vault.")
+
     status = "healthy" if not issues else "needs_attention"
     return {
         "status": status,
@@ -61,6 +67,8 @@ def run_doctor(vault_dir: Path) -> dict[str, object]:
         "indexed_docs": indexed_count,
         "total_estimated_tokens": total_tokens,
         "bloated_files": bloated_files,
+        "broken_links": broken_links,
+        "orphan_notes_count": len(graph["orphan_notes"]),
         "issues": issues,
         "warnings": warnings,
     }

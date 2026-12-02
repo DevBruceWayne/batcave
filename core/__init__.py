@@ -1,3 +1,3 @@
-"""Batcave — Yerel Yapay Zeka İkinci Beyin, Proje Denetim & Büyüme İşletim Sistemi."""
+"""Batcave — Yerel Yapay Zeka İkinci Beyin, Proje Denetim, Bilgi Grafı ve MCP İşletim Sistemi."""
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
